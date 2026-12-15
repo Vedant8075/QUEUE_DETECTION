@@ -1,0 +1,17 @@
+# Python environment
+.venv/
+__pycache__/
+
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+
+# Model weights
+models/*.pt
+
+# Raw datasets
+data/raw/
+
+# Generated outputs

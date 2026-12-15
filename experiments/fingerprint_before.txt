@@ -1,0 +1,7 @@
+Baseline project fingerprint before structural migration
+frame_counts.csv rows: 1452
+observations.csv rows: 110
+queue_count average: 3.32851239669
+queue_count maximum: 6
+service_count average: 1.60192837466
+service_count maximum: 2

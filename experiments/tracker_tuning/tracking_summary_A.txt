@@ -1,0 +1,35 @@
+Run name: A
+Tracker config: configs/bytetrack_A.yaml
+Detector confidence: 0.4
+Total frames processed: 1452
+Total unique track IDs: 114
+Tracks shorter than 1 second: 41
+Tracks shorter than 3 seconds: 59
+Median track length: 2.86 seconds
+Average track length: 9.24 seconds
+Maximum people tracked in a single frame: 14
+Average processing time per frame: 0.0180 seconds
+10 shortest tracks (ID, frames seen, seconds):
+  ID 17: 1 frames, 0.08 seconds
+  ID 56: 1 frames, 0.08 seconds
+  ID 79: 1 frames, 0.08 seconds
+  ID 83: 1 frames, 0.08 seconds
+  ID 106: 1 frames, 0.08 seconds
+  ID 128: 1 frames, 0.08 seconds
+  ID 167: 1 frames, 0.08 seconds
+  ID 169: 1 frames, 0.08 seconds
+  ID 182: 1 frames, 0.08 seconds
+  ID 199: 1 frames, 0.08 seconds
+10 longest tracks (ID, frames seen, seconds):
+  ID 3: 1439 frames, 109.91 seconds
+  ID 115: 944 frames, 72.10 seconds
+  ID 113: 906 frames, 69.20 seconds
+  ID 122: 662 frames, 50.56 seconds
+  ID 58: 601 frames, 45.90 seconds
+  ID 2: 565 frames, 43.15 seconds
+  ID 98: 491 frames, 37.50 seconds
+  ID 121: 447 frames, 34.14 seconds
+  ID 14: 388 frames, 29.63 seconds
+  ID 173: 385 frames, 29.41 seconds
+Tracked video saved to: outputs\tracking_A.mp4
+Tracking samples saved to: outputs\tracking_samples\A
