@@ -12,6 +12,9 @@ COUNT_COLUMNS = (
     "service_median",
     "service_mean",
     "service_max",
+    "visible_excl_service_median",
+    "visible_excl_service_mean",
+    "visible_excl_service_max",
 )
 
 
@@ -29,6 +32,7 @@ def build_dataset(
         "video_time_ms",
         "queue_count",
         "service_count",
+        "visible_excl_service",
         "total_tracked",
     }
     missing_columns = required_columns.difference(frame_counts.columns)
@@ -50,6 +54,9 @@ def build_dataset(
             service_median=("service_count", "median"),
             service_mean=("service_count", "mean"),
             service_max=("service_count", "max"),
+            visible_excl_service_median=("visible_excl_service", "median"),
+            visible_excl_service_mean=("visible_excl_service", "mean"),
+            visible_excl_service_max=("visible_excl_service", "max"),
             frames_in_second=("frame_index", "count"),
             total_tracked_mean=("total_tracked", "mean"),
         )
@@ -93,6 +100,12 @@ def build_dataset(
     observations["service_roll_mean_10s"] = observations["service_median"].rolling(
         window=10, min_periods=10
     ).mean()
+    observations["visible_excl_service_roll_mean_5s"] = observations[
+        "visible_excl_service_median"
+    ].rolling(window=5, min_periods=5).mean()
+    observations["visible_excl_service_roll_mean_10s"] = observations[
+        "visible_excl_service_median"
+    ].rolling(window=10, min_periods=10).mean()
     observations["queue_growth_5s"] = observations["queue_median"] - observations[
         "queue_median"
     ].shift(5)
@@ -100,6 +113,15 @@ def build_dataset(
     observations["queue_lag_5s"] = observations["queue_median"].shift(5)
     observations["service_lag_1s"] = observations["service_median"].shift(1)
     observations["service_lag_5s"] = observations["service_median"].shift(5)
+    observations["visible_excl_service_growth_5s"] = observations[
+        "visible_excl_service_median"
+    ] - observations["visible_excl_service_median"].shift(5)
+    observations["visible_excl_service_lag_1s"] = observations[
+        "visible_excl_service_median"
+    ].shift(1)
+    observations["visible_excl_service_lag_5s"] = observations[
+        "visible_excl_service_median"
+    ].shift(5)
 
     observations = observations.reset_index()
     missing_value_rows = int(observations.isna().any(axis=1).sum())

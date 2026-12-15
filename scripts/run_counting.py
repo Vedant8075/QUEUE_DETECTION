@@ -56,6 +56,7 @@ def main():
     last_video_time_ms = 0.0
     queue_counts = []
     service_counts = []
+    visible_excl_service_counts = []
     zero_queue_frames = 0
 
     try:
@@ -95,6 +96,7 @@ def main():
                 "video_time_ms",
                 "queue_count",
                 "service_count",
+                "visible_excl_service",
                 "total_tracked",
             ]
             csv_writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
@@ -109,7 +111,12 @@ def main():
                 last_video_time_ms = capture.get(cv2.CAP_PROP_POS_MSEC)
                 tracks = tracker.track(frame)
                 track_ages.update(tracks)
-                queue_count, service_count, per_person_results = count_people_in_rois(
+                (
+                    queue_count,
+                    service_count,
+                    visible_excl_service,
+                    per_person_results,
+                ) = count_people_in_rois(
                     tracks,
                     queue_roi,
                     service_roi,
@@ -129,6 +136,7 @@ def main():
                 writer.write(annotated_frame)
                 queue_counts.append(queue_count)
                 service_counts.append(service_count)
+                visible_excl_service_counts.append(visible_excl_service)
                 if queue_count == 0:
                     zero_queue_frames += 1
 
@@ -138,6 +146,7 @@ def main():
                         "video_time_ms": last_video_time_ms,
                         "queue_count": queue_count,
                         "service_count": service_count,
+                        "visible_excl_service": visible_excl_service,
                         "total_tracked": len(tracks),
                     }
                 )
@@ -182,6 +191,14 @@ def main():
             sum(service_counts) / frames_processed if frames_processed else 0.0
         )
         maximum_service_count = max(service_counts, default=0)
+        average_visible_excl_service = (
+            sum(visible_excl_service_counts) / frames_processed
+            if frames_processed
+            else 0.0
+        )
+        maximum_visible_excl_service = max(
+            visible_excl_service_counts, default=0
+        )
 
         print(f"Total frames processed: {frames_processed}")
         print(
@@ -196,6 +213,11 @@ def main():
         print(
             f"Service count average: {average_service_count:.2f}; "
             f"maximum: {maximum_service_count}"
+        )
+        print(
+            "Footfall (visible_excl_service) average: "
+            f"{average_visible_excl_service:.2f}; "
+            f"maximum: {maximum_visible_excl_service}"
         )
         print(f"Frames with queue_count == 0: {zero_queue_frames}")
         print(f"Counting video saved to: {COUNTING_VIDEO_PATH.resolve()}")

@@ -1,0 +1,2 @@
+metric,mean,median,std,min,max,percent_seconds_at_zero
+visible_excl_service,8.068181818181818,8.0,1.1035332594499632,5.0,10.0,0.0

@@ -1,0 +1,2 @@
+metric,mean,median,std,min,max,percent_seconds_at_zero
+queue_count,3.35,3.0,1.061308695332791,1.0,5.5,0.0

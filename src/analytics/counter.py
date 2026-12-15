@@ -6,6 +6,8 @@ from src.config import (
 from src.roi.roi_utils import get_anchor_point, lower_body_overlap
 
 
+# visible_excl_service counts eligible tracks in the camera view except those
+# assigned to the service ROI.
 class TrackAgeBook:
     """Track how many processed frames each visible track ID has been seen."""
 
@@ -101,4 +103,8 @@ def count_people_in_rois(
             }
         )
 
-    return queue_count, service_count, per_person_results
+    visible_excl_service = sum(
+        person["eligible"] and person["region"] != "service"
+        for person in per_person_results
+    )
+    return queue_count, service_count, visible_excl_service, per_person_results

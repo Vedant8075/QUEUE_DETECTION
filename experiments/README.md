@@ -1,7 +1,7 @@
 # Archived experiments
 
-Experiment outputs and their original scripts are retained here so they do not
-mix with current production outputs.
+Archived experiment outputs and scripts are kept separate from current
+production outputs.
 
 ## ByteTrack tuning
 

@@ -2,7 +2,7 @@ from src.analytics.dataset_builder import build_dataset
 
 
 def main():
-    """Build second-level observations from the per-frame counting CSV."""
+    """Build per-second queue, service, and camera-visible-footfall observations."""
     build_dataset()
 
 
